@@ -6,18 +6,31 @@ const EMAIL = "yamilamiranda7@gmail.com";
 const CALENDAR_LINK = ""; // si usa Calendly más adelante, acá va el link
 
 const ZODIAC_SIGNS = [
-  { symbol: "♈︎", className: "zodiac-1" }, // Aries
-  { symbol: "♉︎", className: "zodiac-2" }, // Tauro
-  { symbol: "♊︎", className: "zodiac-3" }, // Géminis
-  { symbol: "♋︎", className: "zodiac-4" }, // Cáncer
-  { symbol: "♌︎", className: "zodiac-5" }, // Leo
-  { symbol: "♍︎", className: "zodiac-6" }, // Virgo
-  { symbol: "♎︎", className: "zodiac-7" }, // Libra
-  { symbol: "♏︎", className: "zodiac-8" }, // Escorpio
-  { symbol: "♐︎", className: "zodiac-9" }, // Sagitario
-  { symbol: "♑︎", className: "zodiac-10" }, // Capricornio
-  { symbol: "♒︎", className: "zodiac-11" }, // Acuario
-  { symbol: "♓︎", className: "zodiac-12" }, // Piscis
+  { symbol: "♈︎", className: "zodiac-1" },
+  { symbol: "♉︎", className: "zodiac-2" },
+  { symbol: "♊︎", className: "zodiac-3" },
+  { symbol: "♋︎", className: "zodiac-4" },
+  { symbol: "♌︎", className: "zodiac-5" },
+  { symbol: "♍︎", className: "zodiac-6" },
+  { symbol: "♎︎", className: "zodiac-7" },
+  { symbol: "♏︎", className: "zodiac-8" },
+  { symbol: "♐︎", className: "zodiac-9" },
+  { symbol: "♑︎", className: "zodiac-10" },
+  { symbol: "♒︎", className: "zodiac-11" },
+  { symbol: "♓︎", className: "zodiac-12" },
+];
+
+const PLANETS = [
+  { label: "☉", className: "planet-1" }, // Sol
+  { label: "☽", className: "planet-2" }, // Luna
+  { label: "☿", className: "planet-3" }, // Mercurio
+  { label: "♀", className: "planet-4" }, // Venus
+  { label: "♂", className: "planet-5" }, // Marte
+  { label: "♃", className: "planet-6" }, // Júpiter
+  { label: "♄", className: "planet-7" }, // Saturno
+  { label: "♅", className: "planet-8" }, // Urano
+  { label: "♆", className: "planet-9" }, // Neptuno
+  { label: "♇", className: "planet-10" }, // Plutón
 ];
 
 function FloatingZodiac() {
@@ -32,6 +45,19 @@ function FloatingZodiac() {
   );
 }
 
+function FloatingPlanets() {
+  return (
+    <div className="planet-layer" aria-hidden="true">
+      {PLANETS.map((p, i) => (
+        <span key={i} className={`planet-floating ${p.className}`}>
+          {p.label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+
 export default function HomePage() {
   const scrollToId = (id: string) => {
     const el = document.getElementById(id);
@@ -40,11 +66,13 @@ export default function HomePage() {
 
   return (
     <>
-      {/* CAPA DE SIGNOS FLOTANDO */}
+      {/* CAPAS DE FONDO */}
       <FloatingZodiac />
+      <FloatingPlanets />
 
       {/* NAV */}
       <header className="ca-nav">
+
         <div className="ca-nav-inner">
           <div className="ca-logo">
             <div className="ca-logo-orb" />
@@ -410,7 +438,7 @@ export default function HomePage() {
         {/* FOOTER */}
         <footer className="ca-footer">
           <div>© {new Date().getFullYear()} Conciencia Astrológica.</div>
-          <div>Desarrollado con ♥ por Emma para su hermana.</div>
+          <div>Desarrollado con ♥ por LTELC.</div>
         </footer>
       </main>
 
